@@ -2,6 +2,8 @@
 
 **MoreFolders** — форк [ExtraFolders](https://modrinth.com/mod/extrafolders) от **xMeowwwly** для Minecraft 1.20.1 Forge.
 
+[Скачать MoreFolders 1.1.1](https://github.com/Skeltx/MoreFolders/releases/tag/v1.1.1)
+
 Оригинальный ExtraFolders умеет читать только `mods/<подпапка>/*.jar`. MoreFolders читает вложенные папки любой разумной глубины, умеет исключать отдельные пути и может брать моды из папки вне `mods` — всё через конфиг.
 
 > Это не официальный апдейт ExtraFolders. Автор оригинала — xMeowwwly. Форк сделан для сборки Abandoned City 2.0.
@@ -18,7 +20,7 @@
 ## Установка
 
 1. Minecraft **1.20.1**, Forge **47.4.20** (другие версии Forge не тестировались).
-2. Положить `morefolders-1.1.0.jar` в папку `mods`.
+2. Положить `morefolders-1.1.1.jar` в папку `mods`.
 3. Запустить игру один раз — создастся `config/morefolders.toml`.
 
 **Важно:** если используешь Sinytra Connector, он должен лежать в корне `mods`, а не во вложенной папке.
@@ -49,7 +51,7 @@ exclude = ["**/Off mods/**", "**/Off DLCs mods/**"]
 ./gradlew build
 ```
 
-Готовый jar: `build/libs/morefolders-1.1.0.jar`.
+Готовый jar: `build/libs/morefolders-1.1.1.jar`.
 
 ## Лицензия
 

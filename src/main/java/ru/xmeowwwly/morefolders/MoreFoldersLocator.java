@@ -51,6 +51,7 @@ public class MoreFoldersLocator extends AbstractJarFileModLocator {
         try {
             return Files.walk(modsRoot, maxDepth)
                     .filter(Files::isRegularFile)
+                    .filter(path -> path.getNameCount() > modsRoot.getNameCount() + 1)
                     .filter(path -> path.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".jar"))
                     .filter(path -> !isExcluded(path))
                     .sorted();

@@ -38,6 +38,7 @@ public class MoreFolders {
         event.addRepositorySource(consumer -> {
             try (Stream<Path> stream = Files.walk(resourcePacks, 2)) {
                 stream
+                        .filter(path -> !path.getParent().equals(resourcePacks))
                         .filter(path -> path.toString().toLowerCase().endsWith(".zip"))
                         .filter(this::isValidResourcePack)
                         .forEach(path -> {
