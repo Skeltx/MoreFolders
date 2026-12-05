@@ -24,6 +24,7 @@ public class MoreFoldersLocator extends AbstractJarFileModLocator {
 
     private boolean configLoaded;
     private Path modsRoot;
+    private Path dlcsRoot;
     private int maxDepth = DEFAULT_DEPTH;
     private final List<Pattern> excludePatterns = new ArrayList<>();
 
@@ -45,6 +46,10 @@ public class MoreFoldersLocator extends AbstractJarFileModLocator {
     @Override
     public Stream<Path> scanCandidates() {
         loadConfig();
+        return Stream.concat(scanModsRoot(), scanDlcMods()).distinct().sorted();
+    }
+
+    private Stream<Path> scanModsRoot() {
         if (modsRoot == null || !Files.isDirectory(modsRoot)) {
             return Stream.empty();
         }
@@ -59,6 +64,41 @@ public class MoreFoldersLocator extends AbstractJarFileModLocator {
             System.err.println("[MoreFolders] Unable to scan " + modsRoot + ": " + e.getMessage());
             return Stream.empty();
         }
+    }
+
+    private Stream<Path> scanDlcMods() {
+        if (dlcsRoot == null || !Files.isDirectory(dlcsRoot)) {
+            return Stream.empty();
+        }
+        try {
+            return Files.walk(dlcsRoot, maxDepth)
+                    .filter(Files::isRegularFile)
+                    .filter(path -> path.getNameCount() > dlcsRoot.getNameCount() + 1)
+                    .filter(path -> path.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".jar"))
+                    .filter(this::isDlcModPath)
+                    .filter(path -> !isExcluded(path))
+                    .sorted();
+        } catch (IOException | UncheckedIOException e) {
+            System.err.println("[MoreFolders] Unable to scan " + dlcsRoot + ": " + e.getMessage());
+            return Stream.empty();
+        }
+    }
+
+    private boolean isDlcModPath(Path path) {
+        Path relative = dlcsRoot.relativize(path);
+        if (relative.getNameCount() < 2) {
+            return false;
+        }
+        String dlcName = relative.getName(0).toString();
+        if (dlcName.equalsIgnoreCase("DLC_Off")) {
+            return false;
+        }
+        for (int i = 1; i < relative.getNameCount() - 1; i++) {
+            if (relative.getName(i).toString().equalsIgnoreCase("resourcepacks")) {
+                return false;
+            }
+        }
+        return true;
     }
 
     @Override
@@ -79,6 +119,7 @@ public class MoreFoldersLocator extends AbstractJarFileModLocator {
         Path gameDir = FMLPaths.GAMEDIR.get();
         Path configFile = FMLPaths.CONFIGDIR.get().resolve(CONFIG_FILE);
         String modsPath = "mods";
+        String dlcsPath = "DLCs";
         List<String> excludes = new ArrayList<>();
         excludes.add("**/Off mods/**");
         excludes.add("**/Off DLCs mods/**");
@@ -98,6 +139,7 @@ public class MoreFoldersLocator extends AbstractJarFileModLocator {
                 String value = line.substring(line.indexOf('=') + 1).trim();
                 switch (key) {
                     case "modsPath" -> modsPath = unquote(value);
+                    case "dlcsPath" -> dlcsPath = unquote(value);
                     case "maxDepth" -> {
                         try {
                             maxDepth = Math.max(1, Math.min(256, Integer.parseInt(unquote(value))));
@@ -116,6 +158,8 @@ public class MoreFoldersLocator extends AbstractJarFileModLocator {
 
         Path configured = Path.of(modsPath);
         modsRoot = configured.isAbsolute() ? configured.normalize() : gameDir.resolve(configured).normalize();
+        Path configuredDlcs = Path.of(dlcsPath);
+        dlcsRoot = configuredDlcs.isAbsolute() ? configuredDlcs.normalize() : gameDir.resolve(configuredDlcs).normalize();
         excludePatterns.clear();
         for (String glob : excludes) {
             String cleaned = glob.trim();
@@ -123,7 +167,8 @@ public class MoreFoldersLocator extends AbstractJarFileModLocator {
                 excludePatterns.add(Pattern.compile(globToRegex(cleaned)));
             }
         }
-        System.out.println("[MoreFolders] Scanning " + modsRoot + " (depth " + maxDepth + ", excludes " + excludePatterns.size() + ")");
+        System.out.println("[MoreFolders] Scanning " + modsRoot + " and " + dlcsRoot
+                + " (depth " + maxDepth + ", excludes " + excludePatterns.size() + ")");
     }
 
     private boolean isExcluded(Path path) {
@@ -156,6 +201,7 @@ public class MoreFoldersLocator extends AbstractJarFileModLocator {
                 # Off mods/Off DLCs are excluded by default; remove those lines to load them.
 
                 modsPath = "mods"
+                dlcsPath = "DLCs"
                 maxDepth = 16
                 exclude = ["**/Off mods/**", "**/Off DLCs mods/**"]
                 """;

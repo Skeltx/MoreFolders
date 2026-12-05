@@ -5,7 +5,7 @@ plugins {
     id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
 }
 
-version = '1.2.0'
+version = '1.2.1'
 group = 'ru.xmeowwwly.morefolders'
 base {
     archivesName = 'morefolders'
@@ -61,7 +61,7 @@ tasks.named('processResources', ProcessResources).configure {
             mod_license            : 'MIT',
             mod_version            : project.version,
             mod_authors            : 'Skeltx, xMeowwwly',
-            mod_description        : 'Fork of ExtraFolders: loads Forge mods from nested folders and resource packs from DLC folders.'
+            mod_description        : 'Fork of ExtraFolders: loads Forge mods from nested folders and DLC mods/resource packs.'
     ]
     inputs.properties replaceProperties
 

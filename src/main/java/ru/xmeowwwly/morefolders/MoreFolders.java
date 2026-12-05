@@ -71,6 +71,8 @@ public class MoreFolders {
         }
         try (Stream<Path> stream = Files.walk(dlcs, 4)) {
             stream
+                    .filter(path -> !path.equals(dlcs))
+                    .filter(path -> !dlcs.relativize(path).getName(0).toString().equalsIgnoreCase("DLC_Off"))
                     .filter(this::isDirectResourcePackChild)
                     .filter(this::isValidPack)
                     .forEach(path -> {
