@@ -26,6 +26,7 @@ public class MoreFolders {
     public static final String MOD_ID = "morefolders";
 
     public MoreFolders() {
+        System.out.println("[MoreFolders] Mod loaded, registering pack finder");
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         bus.addListener(this::onAddPackFinders);
     }
@@ -72,7 +73,10 @@ public class MoreFolders {
         try (Stream<Path> stream = Files.walk(dlcs, 4)) {
             stream
                     .filter(path -> !path.equals(dlcs))
-                    .filter(path -> !dlcs.relativize(path).getName(0).toString().equalsIgnoreCase("DLC_Off"))
+                    .filter(path -> {
+                        String name = dlcs.relativize(path).getName(0).toString();
+                        return !name.equalsIgnoreCase("DLC_Off") && !name.equalsIgnoreCase("DLCoff");
+                    })
                     .filter(this::isDirectResourcePackChild)
                     .filter(this::isValidPack)
                     .forEach(path -> {

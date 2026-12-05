@@ -1,4 +1,4 @@
-package ru.xmeowwwly.morefolders;
+package ru.xmeowwwly.morefolders.locator;
 
 import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.fml.loading.moddiscovery.AbstractJarFileModLocator;
@@ -90,7 +90,7 @@ public class MoreFoldersLocator extends AbstractJarFileModLocator {
             return false;
         }
         String dlcName = relative.getName(0).toString();
-        if (dlcName.equalsIgnoreCase("DLC_Off")) {
+        if (dlcName.equalsIgnoreCase("DLC_Off") || dlcName.equalsIgnoreCase("DLCoff")) {
             return false;
         }
         for (int i = 1; i < relative.getNameCount() - 1; i++) {
@@ -103,7 +103,7 @@ public class MoreFoldersLocator extends AbstractJarFileModLocator {
 
     @Override
     public String name() {
-        return "morefolders";
+        return "morefolders_locator";
     }
 
     @Override
