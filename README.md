@@ -2,28 +2,32 @@
 
 **MoreFolders** — форк [ExtraFolders](https://modrinth.com/mod/extrafolders) от **xMeowwwly** для Minecraft 1.20.1 Forge.
 
-[Скачать MoreFolders 1.1.1](https://github.com/Skeltx/MoreFolders/releases/tag/v1.1.1)
+[Скачать MoreFolders 1.2.0](https://github.com/Skeltx/MoreFolders/releases/tag/v1.2.0)
 
-Оригинальный ExtraFolders умеет читать только `mods/<подпапка>/*.jar`. MoreFolders читает вложенные папки любой разумной глубины, умеет исключать отдельные пути и может брать моды из папки вне `mods` — всё через конфиг.
+Оригинальный ExtraFolders умел загружать моды только из `mods/<подпапка>/*.jar`. MoreFolders сохраняет это поведение и добавляет:
+- рекурсивный поиск модов на любую глубину (по умолчанию 16);
+- настройку пути и исключений;
+- загрузку ресурспаков из `DLCs/<DLC>/resourcepacks` (zip и папки).
 
-> Это не официальный апдейт ExtraFolders. Автор оригинала — xMeowwwly. Форк сделан для сборки Abandoned City 2.0.
+> Это не официальная версия ExtraFolders. Автор оригинального мода — xMeowwwly. Форк сделан для сборки Abandoned City 2.0.
 
-## Что изменено
+## Возможности
 
-- `Files.walk(mods, 2)` заменён на настраиваемую глубину (`maxDepth`, по умолчанию 16).
-- Добавлен конфиг `config/morefolders.toml`.
-- `modsPath` — можно указать другую папку, относительную или абсолютную.
-- `exclude` — glob-маски для путей и имён файлов.
-- По умолчанию исключены `Off mods` и `Off DLCs`, чтобы выключенные моды не включались случайно.
-- Название мода, mod id и лог-префикс: `MoreFolders` / `morefolders` / `[MoreFolders]`.
+- `Files.walk(modsPath, maxDepth)` загружает моды из вложенных папок.
+- Конфиг `config/morefolders.toml`.
+- `modsPath` — корень сканирования модов (относительный или абсолютный).
+- `exclude` — glob-маски для путей и файлов.
+- По умолчанию исключены `Off mods` и `Off DLCs mods`.
+- Ресурспаки из `minecraft/DLCs/<DLC>/resourcepacks` добавляются в список ресурспаков; их можно включить в настройках.
+- Поддержка zip-паков и папок с `pack.mcmeta` + `assets/`.
 
 ## Установка
 
-1. Minecraft **1.20.1**, Forge **47.4.20** (другие версии Forge не тестировались).
-2. Положить `morefolders-1.1.1.jar` в папку `mods`.
-3. Запустить игру один раз — создастся `config/morefolders.toml`.
+1. Minecraft **1.20.1**, Forge **47.4.20** (другие версии Forge не гарантируются).
+2. Положите `morefolders-1.2.0.jar` в папку `mods`.
+3. При первом запуске создастся `config/morefolders.toml`.
 
-**Важно:** если используешь Sinytra Connector, он должен лежать в корне `mods`, а не во вложенной папке.
+**Важно:** если используется Sinytra Connector, мод должен лежать в корне `mods`, а не во вложенной папке.
 
 ## Конфиг
 
@@ -35,15 +39,26 @@ maxDepth = 16
 exclude = ["**/Off mods/**", "**/Off DLCs mods/**"]
 ```
 
-- `modsPath` — относительный путь от папки игры или абсолютный (например `"D:/MinecraftMods"`). Если указать внешнюю папку, стандартная `mods` всё равно грузится Forge; чтобы грузить **только** внешнюю, оставь `mods` пустой.
-- `maxDepth` — глубина обхода, от 1 до 256.
-- `exclude` — glob-маски. Проверяются путь относительно папки игры и имя файла. Примеры: `"**/client-only/**"`, `"**/test/*.jar"`.
+- `modsPath` — относительный путь от папки игры или абсолютный (например `"D:/MinecraftMods"`).
+- `maxDepth` — глубина поиска, от 1 до 256.
+- `exclude` — glob-маски; проверяются путь относительно игры и имя файла.
 
-В логе при запуске будет строка:
+## Ресурспаки DLC
+
+Структура:
 
 ```text
-[MoreFolders] Scanning ...\mods (depth 16, excludes 2)
+minecraft/
+  DLCs/
+    Visual DLC/
+      resourcepacks/
+        SomePack.zip
+        FolderPack/
+          pack.mcmeta
+          assets/
 ```
+
+MoreFolders добавит такие паки в список ресурспаков с названием `DLC: <DLC> / <pack>`. Автоматически они **не включаются**.
 
 ## Сборка
 
@@ -51,8 +66,8 @@ exclude = ["**/Off mods/**", "**/Off DLCs mods/**"]
 ./gradlew build
 ```
 
-Готовый jar: `build/libs/morefolders-1.1.1.jar`.
+Готовый jar: `build/libs/morefolders-1.2.0.jar`.
 
 ## Лицензия
 
-MIT. Оригинальный ExtraFolders — Copyright (c) xMeowwwly. Изменения MoreFolders — Copyright (c) 2026 Skeltx. См. [LICENSE](LICENSE).
+MIT. Оригинальный ExtraFolders — Copyright (c) xMeowwwly. MoreFolders — Copyright (c) 2026 Skeltx. См. [LICENSE](LICENSE).
