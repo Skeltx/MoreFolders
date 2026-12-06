@@ -74,6 +74,8 @@ minecraft/
 
 Готовый jar: `build/libs/morefolders-1.2.1.jar`.
 
-## Лицензия
+## Лицензии
 
-MIT. Оригинальный ExtraFolders — Copyright (c) xMeowwwly. MoreFolders — Copyright (c) 2026 Skeltx. См. [LICENSE](LICENSE).
+- **Код MoreFolders:** MIT. Оригинальный ExtraFolders — Copyright (c) xMeowwwly. MoreFolders — Copyright (c) 2026 Skeltx. См. [LICENSE](LICENSE).
+- **Оригинальные материалы VISION DLC** (конфиги, тексты, иконки, обложки, README): лицензия [VISION DLC License 1.0](LICENSE-VISION-DLC.md). Использование и редактирование для себя разрешено; публичное распространение оригинала или изменённых версий запрещено.
+- **Сторонние моды и ресурспаки** остаются под своими лицензиями; эта лицензия их не заменяет.
